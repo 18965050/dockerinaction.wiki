@@ -41,6 +41,7 @@ docker run --name cmd-git ubuntu-git version
 
 ### 配置image属性
 当从container创建image时, 可配置如下属性:
+
 ![image-attribute-config](attachment/img/3/image-attribute-config.png)
 
 ```shell
