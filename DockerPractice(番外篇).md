@@ -278,7 +278,7 @@ docker port web 5000
 ``` 
 
 ### 容器互联
-首先注意`-rm`参数不能喝`-d`参数一起运行
+首先注意`-rm`参数不能和`-d`参数一起运行
 
 使用 `--link containerName|alias` 参数可以让容器之间安全的进行交互. 
 ```shell
@@ -289,7 +289,7 @@ docker run -d --name db training/postgres
 docker run -d -P --name web --link db:db training/webapp python app.py
 ```
 
-容器关联后, Docker通过2种方式将被关联容器信息公开给关联着
+容器关联后, Docker通过2种方式将被关联容器信息公开给关联者
 - 环境变量: 以`alias大写_`的方式
 - /etc/host: 关联者容器的此文件会添加被关联容器的host信息
 
@@ -360,6 +360,7 @@ Docker 默认指定了 docker0 接口 的 IP 地址和子网掩码，让主机�
 
 ### 自定义网桥
 除了默认的 docker0 网桥，用户也可以指定网桥来连接各个容器。
+
 1. 在启动 Docker 服务的时候，使用 `-b BRIDGE` 或 `--bridge=BRIDGE` 来指定使用的网桥。
 如果服务已经运行，那需要先停止服务，并删除旧的网桥。
 ```shell
