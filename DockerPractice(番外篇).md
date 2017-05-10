@@ -260,6 +260,7 @@ docker run --volumes-from dbdata2 busybox /bin/ls /dbdata
 ````
 
 ## 网络
+**网上有些关于docker network命令的资料可以参考下(http://www.zslin.com/web/article/detail/62).**
 
 ### 外部访问容器
 运行容器时可指定`-p ip:hostPort:containerPort | ip::containerPort | hostPort:containerPort`来映射主机端口到container端口, 前面的主机端口也可以省略, 这样会随机分配个主机端口到对应的container端口. `-P`则是对container暴露出来的所有端口随机分配主机映射端口. 
@@ -382,6 +383,7 @@ ip addr show bridge0
 ```
 
 4. 启动docker时添加`DOCKER_OPTS="-b=bridge0"`配置参数
+
 
 ## 安全
 评估 Docker 的安全性时，主要考虑三个方面:
